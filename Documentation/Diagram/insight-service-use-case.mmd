@@ -1,0 +1,30 @@
+%% Cas d'utilisation - insight-service
+flowchart LR
+    M["«acteur» Commerçant"]
+    C["«acteur» Cuisinier"]
+    P["«système» Planificateur"]
+    B["«système» Broker d'événements"]
+
+    subgraph S[insight-service]
+        U1(["Consulter la prévision des invendus"])
+        U2(["Obtenir un prix suggéré"])
+        U3(["Consulter le bilan d'impact (paniers, kilos, dinars)"])
+        U4(["Configurer le rappel de publication"])
+        U5(["Envoyer le rappel de 18 h"])
+        U6(["Calculer la prévision"])
+        U7(["Alimenter l'historique des ventes"])
+        U8(["Gérer l'historique des ventes (CRUD, ajout au dossier)"])
+    end
+    M --- U8
+    C --- U8
+
+    M --- U1
+    M --- U2
+    M --- U3
+    M --- U4
+    C --- U2
+    C --- U3
+    P --- U5
+    B --- U7
+    U1 -. "«include»" .-> U6
+    U5 -. "«include»" .-> U6

@@ -1,0 +1,29 @@
+%% Séquence : rappel de 18 h et prix suggéré
+sequenceDiagram
+    autonumber
+    actor C as Commerçant
+    participant F as Frontend
+    participant G as API Gateway
+    participant I as insight-service
+    participant DB as TimescaleDB
+    participant P as Planificateur
+    participant B as Broker
+    participant N as notification-service
+
+    B-)I: OfferPublished, PickupConfirmed, ReservationExpired
+    I->>DB: insert SalesHistory
+    P->>I: Déclenchement à 18 h 00
+    loop Pour chaque commerçant avec rappel actif
+        I->>DB: Ventes des derniers mêmes jours
+        I->>I: forecast() moyenne pondérée
+        opt Invendus prévus supérieurs à 0
+            I-)B: PublishReminderDue sellerId, expectedUnsold
+        end
+    end
+    B-)N: PublishReminderDue
+    N-)C: Il vous reste environ 5 paniers, publier ?
+    C->>F: Ouvre la publication
+    F->>G: GET /api/v1/insights/price-suggestion?basePrice=12&stock=5
+    G->>I: Rôle MERCHANT vérifié
+    I->>DB: Taux de vente par heure
+    I-->>F: Prix suggéré 4 DT, soit -66 %

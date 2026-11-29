@@ -1,0 +1,22 @@
+# Base privee de insight-service (TimescaleDB). Port hote 5435.
+name: zerogaspi-insight
+services:
+  insight-db:
+    image: timescale/timescaledb:latest-pg17
+    container_name: zerogaspi-insight-db
+    environment:
+      POSTGRES_DB: insight
+      POSTGRES_USER: ${INSIGHT_DB_USER:-insight}
+      # Mot de passe de developpement local uniquement.
+      POSTGRES_PASSWORD: ${INSIGHT_DB_PASSWORD:-insight_dev}
+    ports:
+      - "127.0.0.1:${INSIGHT_DB_PORT:-5435}:5432"
+    volumes:
+      - insight-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d insight"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  insight-db-data:

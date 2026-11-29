@@ -1,0 +1,63 @@
+%% Diagramme de classes - insight-service
+classDiagram
+    class SalesHistory {
+        <<hypertable>>
+        +Instant time
+        +UUID sellerId
+        +String offerId
+        +String category
+        +SalesEventType eventType
+        +int quantity
+        +BigDecimal amount
+        +double weightKg
+    }
+    class SalesEventType {
+        <<enumeration>>
+        PUBLISHED
+        SOLD
+        EXPIRED
+    }
+    class Forecast {
+        +UUID id
+        +UUID sellerId
+        +LocalDate date
+        +int expectedUnsold
+        +double confidence
+        +String method
+    }
+    class PriceSuggestion {
+        +UUID id
+        +UUID sellerId
+        +BigDecimal basePrice
+        +BigDecimal suggestedPrice
+        +double discountRate
+        +int hour
+        +int stockLevel
+        +Instant computedAt
+    }
+    class ImpactSnapshot {
+        +UUID sellerId
+        +YearMonth period
+        +int basketsSold
+        +double kgSaved
+        +BigDecimal dinarsRecovered
+    }
+    class ReminderSetting {
+        +UUID sellerId
+        +LocalTime time
+        +boolean enabled
+        +Instant lastSentAt
+    }
+    class ForecastEngine {
+        <<service>>
+        +forecast(sellerId, date) Forecast
+        +suggestPrice(sellerId, basePrice, hour, stock) PriceSuggestion
+        +buildImpact(sellerId, period) ImpactSnapshot
+    }
+
+    SalesHistory ..> SalesEventType
+    ForecastEngine ..> SalesHistory : lit
+    ForecastEngine ..> Forecast : produit
+    ForecastEngine ..> PriceSuggestion : produit
+    ForecastEngine ..> ImpactSnapshot : produit
+    ReminderSetting ..> Forecast : utilise
