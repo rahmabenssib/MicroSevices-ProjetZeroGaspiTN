@@ -25,7 +25,7 @@ public class HygieneCharterController {
     }
 
     @GetMapping("/{id}")
-    public HygieneCharter getById(@PathVariable String id) {
+    public HygieneCharter getById(@PathVariable Long id) {
         return charterService.findById(id);
     }
 
@@ -36,13 +36,13 @@ public class HygieneCharterController {
     }
 
     @PutMapping("/{id}")
-    public HygieneCharter update(@PathVariable String id, @Valid @RequestBody HygieneCharter charter) {
+    public HygieneCharter update(@PathVariable Long id, @Valid @RequestBody HygieneCharter charter) {
         return charterService.update(id, charter);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable String id) {
+    public void delete(@PathVariable Long id) {
         charterService.delete(id);
     }
 

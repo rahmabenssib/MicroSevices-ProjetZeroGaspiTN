@@ -33,15 +33,15 @@ public class TrustScoreController {
         return trustScoreService.create(score);
     }
 
-    // PUT et DELETE utilisent l'id du document Mongo
+    // PUT et DELETE utilisent l'id de la ligne en base (pas le userId)
     @PutMapping("/id/{id}")
-    public TrustScore update(@PathVariable String id, @Valid @RequestBody TrustScore score) {
+    public TrustScore update(@PathVariable Long id, @Valid @RequestBody TrustScore score) {
         return trustScoreService.update(id, score);
     }
 
     @DeleteMapping("/id/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable String id) {
+    public void delete(@PathVariable Long id) {
         trustScoreService.delete(id);
     }
 }

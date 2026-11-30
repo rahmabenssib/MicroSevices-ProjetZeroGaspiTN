@@ -1,12 +1,14 @@
 package com.awd.trustservice.model;
 
+import jakarta.persistence.Embeddable;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 
-/** Sous-document de HygieneCharter : un cuisinier qui a accepte la charte. */
+/** Un cuisinier qui a accepte la charte (table charter_acceptances). */
+@Embeddable
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

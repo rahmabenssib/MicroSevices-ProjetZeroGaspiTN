@@ -24,7 +24,7 @@ public class ModerationCaseController {
     }
 
     @GetMapping("/{id}")
-    public ModerationCase getById(@PathVariable String id) {
+    public ModerationCase getById(@PathVariable Long id) {
         return caseService.findById(id);
     }
 
@@ -36,13 +36,13 @@ public class ModerationCaseController {
 
     // Valider ou rejeter : { "decision": "VALIDE", "adminId": "...", "commentaireAdmin": "..." }
     @PutMapping("/{id}")
-    public ModerationCase update(@PathVariable String id, @RequestBody ModerationCase mc) {
+    public ModerationCase update(@PathVariable Long id, @RequestBody ModerationCase mc) {
         return caseService.update(id, mc);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable String id) {
+    public void delete(@PathVariable Long id) {
         caseService.delete(id);
     }
 }

@@ -21,9 +21,9 @@ public class TrustScoreService {
         return trustScoreRepository.findAll();
     }
 
-    public TrustScore findById(String id) {
+    public TrustScore findById(Long id) {
         return trustScoreRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("TrustScore", id));
+                .orElseThrow(() -> new ResourceNotFoundException("TrustScore", String.valueOf(id)));
     }
 
     public TrustScore findByUserId(String userId) {
@@ -41,7 +41,7 @@ public class TrustScoreService {
         return trustScoreRepository.save(score);
     }
 
-    public TrustScore update(String id, TrustScore data) {
+    public TrustScore update(Long id, TrustScore data) {
         TrustScore existing = findById(id);
         existing.setType(data.getType());
         existing.setScore(data.getScore());
@@ -56,7 +56,7 @@ public class TrustScoreService {
         return trustScoreRepository.save(existing);
     }
 
-    public void delete(String id) {
+    public void delete(Long id) {
         trustScoreRepository.delete(findById(id));
     }
 

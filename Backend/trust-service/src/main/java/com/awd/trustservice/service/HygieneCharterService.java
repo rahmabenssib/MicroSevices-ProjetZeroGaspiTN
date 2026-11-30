@@ -22,17 +22,18 @@ public class HygieneCharterService {
         return charterRepository.findAll();
     }
 
-    public HygieneCharter findById(String id) {
+    public HygieneCharter findById(Long id) {
         return charterRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("HygieneCharter", id));
+                .orElseThrow(() -> new ResourceNotFoundException("HygieneCharter", String.valueOf(id)));
     }
 
     public HygieneCharter create(HygieneCharter charter) {
         charter.setId(null);
+        if (charter.getAcceptations() == null) charter.setAcceptations(new java.util.ArrayList<>());
         return charterRepository.save(charter);
     }
 
-    public HygieneCharter update(String id, HygieneCharter data) {
+    public HygieneCharter update(Long id, HygieneCharter data) {
         HygieneCharter existing = findById(id);
         existing.setVersion(data.getVersion());
         existing.setRegles(data.getRegles());
@@ -40,7 +41,7 @@ public class HygieneCharterService {
         return charterRepository.save(existing);
     }
 
-    public void delete(String id) {
+    public void delete(Long id) {
         charterRepository.delete(findById(id));
     }
 

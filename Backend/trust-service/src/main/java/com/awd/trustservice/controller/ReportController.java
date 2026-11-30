@@ -25,7 +25,7 @@ public class ReportController {
     }
 
     @GetMapping("/{id}")
-    public Report getById(@PathVariable String id) {
+    public Report getById(@PathVariable Long id) {
         return reportService.findById(id);
     }
 
@@ -41,13 +41,13 @@ public class ReportController {
     }
 
     @PutMapping("/{id}")
-    public Report update(@PathVariable String id, @Valid @RequestBody Report report) {
+    public Report update(@PathVariable Long id, @Valid @RequestBody Report report) {
         return reportService.update(id, report);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable String id) {
+    public void delete(@PathVariable Long id) {
         reportService.delete(id);
     }
 }

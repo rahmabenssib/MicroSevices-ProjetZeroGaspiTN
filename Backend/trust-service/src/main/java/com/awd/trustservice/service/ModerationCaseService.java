@@ -21,9 +21,9 @@ public class ModerationCaseService {
         return statut == null ? caseRepository.findAll() : caseRepository.findByStatut(statut);
     }
 
-    public ModerationCase findById(String id) {
+    public ModerationCase findById(Long id) {
         return caseRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("ModerationCase", id));
+                .orElseThrow(() -> new ResourceNotFoundException("ModerationCase", String.valueOf(id)));
     }
 
     public ModerationCase create(ModerationCase mc) {
@@ -36,7 +36,7 @@ public class ModerationCaseService {
     }
 
     /** L'administrateur rend sa decision : le dossier passe a TRAITE. */
-    public ModerationCase update(String id, ModerationCase data) {
+    public ModerationCase update(Long id, ModerationCase data) {
         ModerationCase existing = findById(id);
         if (data.getReportIds() != null) existing.setReportIds(data.getReportIds());
         if (data.getPriorite() != null) existing.setPriorite(data.getPriorite());
@@ -50,7 +50,7 @@ public class ModerationCaseService {
         return caseRepository.save(existing);
     }
 
-    public void delete(String id) {
+    public void delete(Long id) {
         caseRepository.delete(findById(id));
     }
 }

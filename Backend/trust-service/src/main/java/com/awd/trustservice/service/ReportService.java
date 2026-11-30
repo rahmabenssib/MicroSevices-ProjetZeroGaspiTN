@@ -20,9 +20,9 @@ public class ReportService {
         return statut == null ? reportRepository.findAll() : reportRepository.findByStatut(statut);
     }
 
-    public Report findById(String id) {
+    public Report findById(Long id) {
         return reportRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Report", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Report", String.valueOf(id)));
     }
 
     public List<Report> findBySeller(String sellerId) {
@@ -36,7 +36,7 @@ public class ReportService {
         return reportRepository.save(report);
     }
 
-    public Report update(String id, Report data) {
+    public Report update(Long id, Report data) {
         Report existing = findById(id);
         existing.setMotif(data.getMotif());
         existing.setDescription(data.getDescription());
@@ -46,7 +46,7 @@ public class ReportService {
         return reportRepository.save(existing);
     }
 
-    public void delete(String id) {
+    public void delete(Long id) {
         reportRepository.delete(findById(id));
     }
 }

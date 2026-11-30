@@ -20,9 +20,9 @@ public class ReviewService {
         return reviewRepository.findAll();
     }
 
-    public Review findById(String id) {
+    public Review findById(Long id) {
         return reviewRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Review", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Review", String.valueOf(id)));
     }
 
     public List<Review> findBySeller(String sellerId) {
@@ -38,14 +38,14 @@ public class ReviewService {
         return reviewRepository.save(review);
     }
 
-    public Review update(String id, Review data) {
+    public Review update(Long id, Review data) {
         Review existing = findById(id);
         existing.setNote(data.getNote());
         existing.setCommentaire(data.getCommentaire());
         return reviewRepository.save(existing);
     }
 
-    public void delete(String id) {
+    public void delete(Long id) {
         reviewRepository.delete(findById(id));
     }
 }

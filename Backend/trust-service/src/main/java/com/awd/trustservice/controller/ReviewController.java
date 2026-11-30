@@ -22,7 +22,7 @@ public class ReviewController {
     }
 
     @GetMapping("/{id}")
-    public Review getById(@PathVariable String id) {
+    public Review getById(@PathVariable Long id) {
         return reviewService.findById(id);
     }
 
@@ -38,13 +38,13 @@ public class ReviewController {
     }
 
     @PutMapping("/{id}")
-    public Review update(@PathVariable String id, @Valid @RequestBody Review review) {
+    public Review update(@PathVariable Long id, @Valid @RequestBody Review review) {
         return reviewService.update(id, review);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable String id) {
+    public void delete(@PathVariable Long id) {
         reviewService.delete(id);
     }
 }
