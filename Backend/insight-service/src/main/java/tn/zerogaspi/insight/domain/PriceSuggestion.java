@@ -15,7 +15,9 @@ public class PriceSuggestion {
     @Id
     private UUID id;
     private UUID sellerId;
+    @Column(precision = 12, scale = 3)
     private BigDecimal basePrice;
+    @Column(precision = 12, scale = 3)
     private BigDecimal suggestedPrice;
     private double discountRate;
     @Column(name = "hour_of_day")

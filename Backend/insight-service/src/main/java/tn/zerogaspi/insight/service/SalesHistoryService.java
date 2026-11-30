@@ -60,14 +60,10 @@ public class SalesHistoryService {
         return history.save(toEntity(UUID.randomUUID(), sellerId, record));
     }
 
-    /**
-     * Supprime puis reinsere avec le meme identifiant : TimescaleDB refuse un UPDATE qui
-     * deplace une ligne vers un autre chunk (changement de date).
-     */
     public SalesHistory update(UUID sellerId, UUID id, SalesRecord record) {
-        history.delete(get(sellerId, id));
-        history.flush();
-        return history.save(toEntity(id, sellerId, record));
+        SalesHistory existing = get(sellerId, id);
+        existing.replaceWith(toEntity(id, sellerId, record));
+        return history.save(existing);
     }
 
     public void delete(UUID sellerId, UUID id) {

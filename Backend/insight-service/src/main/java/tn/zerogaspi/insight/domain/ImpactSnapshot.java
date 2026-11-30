@@ -1,5 +1,6 @@
 package tn.zerogaspi.insight.domain;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
@@ -23,6 +24,7 @@ public class ImpactSnapshot {
     private String period;
     private int basketsSold;
     private double kgSaved;
+    @Column(precision = 14, scale = 3)
     private BigDecimal dinarsRecovered;
 
     protected ImpactSnapshot() {

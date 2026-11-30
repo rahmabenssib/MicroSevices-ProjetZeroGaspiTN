@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Hypertable TimescaleDB : une ligne par evenement de vente recu. */
+/** Historique des ventes : une ligne par evenement de vente recu ou saisi. */
 @Entity
 @Table(name = "sales_history")
 public class SalesHistory {
@@ -25,6 +25,7 @@ public class SalesHistory {
     @Enumerated(EnumType.STRING)
     private SalesEventType eventType;
     private int quantity;
+    @Column(precision = 12, scale = 3)
     private BigDecimal amount;
     private double weightKg;
 
@@ -47,6 +48,17 @@ public class SalesHistory {
         this.quantity = quantity;
         this.amount = amount;
         this.weightKg = weightKg;
+    }
+
+    /** Remplace le contenu de la ligne ; l'identifiant et le vendeur ne changent pas. */
+    public void replaceWith(SalesHistory other) {
+        this.time = other.time;
+        this.offerId = other.offerId;
+        this.category = other.category;
+        this.eventType = other.eventType;
+        this.quantity = other.quantity;
+        this.amount = other.amount;
+        this.weightKg = other.weightKg;
     }
 
     public UUID getId() { return id; }
