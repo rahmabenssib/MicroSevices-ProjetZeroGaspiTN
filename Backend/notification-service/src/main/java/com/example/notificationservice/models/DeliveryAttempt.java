@@ -3,6 +3,7 @@ package com.example.notificationservice.models;
 import com.example.notificationservice.enums.Channel;
 import com.example.notificationservice.enums.DeliveryStatus;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.time.Instant;
@@ -19,8 +20,11 @@ public class DeliveryAttempt {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull(message = "notificationId is required")
     @Column(nullable = false)
     private Long notificationId;
+
+    @NotNull(message = "channel is required")
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

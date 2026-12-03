@@ -1,6 +1,7 @@
 package com.example.notificationservice.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.time.LocalTime;
@@ -14,11 +15,18 @@ import java.time.LocalTime;
 public class ChannelPreference {
 
     @Id
+    @NotNull(message = "userId is required")
     private Long userId;
 
-    private boolean push;
-    private boolean sms;
-    private boolean email;
+    // Optional in requests: a missing channel is treated as disabled (false)
+    @Column(nullable = false)
+    private Boolean push;
+
+    @Column(nullable = false)
+    private Boolean sms;
+
+    @Column(nullable = false)
+    private Boolean email;
 
     private String language;
 

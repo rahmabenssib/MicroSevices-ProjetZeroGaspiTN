@@ -3,6 +3,7 @@ package com.example.notificationservice.models;
 import com.example.notificationservice.enums.NotificationStatus;
 import com.example.notificationservice.enums.NotificationType;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.time.Instant;
@@ -19,8 +20,11 @@ public class Notification {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull(message = "userId is required")
     @Column(nullable = false)
     private Long userId;
+
+    @NotNull(message = "type is required")
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

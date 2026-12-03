@@ -3,6 +3,7 @@ package com.example.notificationservice.Services;
 import com.example.notificationservice.enums.NotificationStatus;
 import com.example.notificationservice.models.Notification;
 import com.example.notificationservice.Repositories.NotificationRepository;
+import com.example.notificationservice.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +21,7 @@ public class NotificationService {
 
     public Notification findById(Long id) {
         return repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Notification not found"));
+                .orElseThrow(() -> new NotFoundException("Notification not found"));
     }
 
     public List<Notification> findByUser(Long userId) {
@@ -43,7 +44,7 @@ public class NotificationService {
 
     public void delete(Long id) {
         if (!repo.existsById(id)) {
-            throw new RuntimeException("Notification not found");
+            throw new NotFoundException("Notification not found");
         }
         repo.deleteById(id);
     }

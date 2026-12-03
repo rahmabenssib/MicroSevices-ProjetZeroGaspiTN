@@ -3,6 +3,7 @@ package com.example.notificationservice.Controllers;
 import com.example.notificationservice.enums.NotificationStatus;
 import com.example.notificationservice.models.Notification;
 import com.example.notificationservice.Services.NotificationService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +18,7 @@ public class NotificationController {
     private final NotificationService service;
 
     @PostMapping
-    public ResponseEntity<Notification> create(@RequestBody Notification incoming) {
+    public ResponseEntity<Notification> create(@Valid @RequestBody Notification incoming) {
         return ResponseEntity.ok(service.create(incoming));
     }
 

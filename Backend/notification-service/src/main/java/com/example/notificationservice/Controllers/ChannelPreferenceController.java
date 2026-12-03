@@ -2,6 +2,7 @@ package com.example.notificationservice.Controllers;
 
 import com.example.notificationservice.models.ChannelPreference;
 import com.example.notificationservice.Services.ChannelPreferenceService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +15,7 @@ public class ChannelPreferenceController {
     private final ChannelPreferenceService service;
 
     @PostMapping
-    public ResponseEntity<ChannelPreference> create(@RequestBody ChannelPreference incoming) {
+    public ResponseEntity<ChannelPreference> create(@Valid @RequestBody ChannelPreference incoming) {
         return ResponseEntity.ok(service.create(incoming));
     }
 

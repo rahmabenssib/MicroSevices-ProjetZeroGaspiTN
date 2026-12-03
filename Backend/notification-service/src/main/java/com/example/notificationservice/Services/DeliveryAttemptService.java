@@ -3,6 +3,7 @@ package com.example.notificationservice.Services;
 import com.example.notificationservice.enums.DeliveryStatus;
 import com.example.notificationservice.models.DeliveryAttempt;
 import com.example.notificationservice.Repositories.DeliveryAttemptRepository;
+import com.example.notificationservice.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +21,7 @@ public class DeliveryAttemptService {
 
     public DeliveryAttempt findById(Long id) {
         return repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Delivery attempt not found"));
+                .orElseThrow(() -> new NotFoundException("Delivery attempt not found"));
     }
 
     public List<DeliveryAttempt> findByNotification(Long notificationId) {
@@ -43,7 +44,7 @@ public class DeliveryAttemptService {
 
     public void delete(Long id) {
         if (!repo.existsById(id)) {
-            throw new RuntimeException("Delivery attempt not found");
+            throw new NotFoundException("Delivery attempt not found");
         }
         repo.deleteById(id);
     }
